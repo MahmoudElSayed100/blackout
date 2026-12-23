@@ -1,0 +1,562 @@
+{
+ "test": {
+  "days": 287,
+  "first": "2022-01-05",
+  "last": "2026-08-27"
+ },
+ "methods": {
+  "nothing": {
+   "bill": 405480000.0,
+   "bill_low": 341490000.0,
+   "bill_high": 476270000.0,
+   "median_bill": 310700000.0,
+   "dark": 35.651,
+   "dark_low": 29.575,
+   "dark_high": 42.812,
+   "clean_days": 0.094077,
+   "worst_5_percent": 158.99,
+   "worst_day": 311.36,
+   "cost": 39166000.0,
+   "co2": 122610.0,
+   "supplied": 0.97429,
+   "trips": 1.8467
+  },
+  "rule": {
+   "bill": 144640000.0,
+   "bill_low": 89118000.0,
+   "bill_high": 219980000.0,
+   "median_bill": 46422000.0,
+   "dark": 10.275,
+   "dark_low": 5.0519,
+   "dark_high": 17.968,
+   "clean_days": 0.56098,
+   "worst_5_percent": 126.42,
+   "worst_day": 263.6,
+   "cost": 32999000.0,
+   "co2": 111090.0,
+   "supplied": 0.99259,
+   "trips": 3.1533
+  },
+  "optimiser": {
+   "bill": 59137000.0,
+   "bill_low": 46899000.0,
+   "bill_high": 76434000.0,
+   "median_bill": 41518000.0,
+   "dark": 1.8767,
+   "dark_low": 0.8091,
+   "dark_high": 3.4085,
+   "clean_days": 0.79094,
+   "worst_5_percent": 28.812,
+   "worst_day": 105.12,
+   "cost": 30238000.0,
+   "co2": 126650.0,
+   "supplied": 0.99865,
+   "trips": 0.95122
+  },
+  "agent": {
+   "bill": 99265000.0,
+   "bill_low": 47777000.0,
+   "bill_high": 187740000.0,
+   "median_bill": 40128000.0,
+   "dark": 6.0509,
+   "dark_low": 1.0583,
+   "dark_high": 15.894,
+   "clean_days": 0.78049,
+   "worst_5_percent": 111.39,
+   "worst_day": 300.84,
+   "cost": 29671000.0,
+   "co2": 113570.0,
+   "supplied": 0.99564,
+   "trips": 2.1847
+  },
+  "checked": {
+   "bill": 103470000.0,
+   "bill_low": 47162000.0,
+   "bill_high": 212570000.0,
+   "median_bill": 40128000.0,
+   "dark": 6.4761,
+   "dark_low": 0.94575,
+   "dark_high": 17.962,
+   "clean_days": 0.78049,
+   "worst_5_percent": 122.2,
+   "worst_day": 318.7,
+   "cost": 29631000.0,
+   "co2": 113500.0,
+   "supplied": 0.99533,
+   "trips": 2.2857
+  }
+ },
+ "seeds": [
+  {
+   "seed": 0,
+   "val_bill": 50.02,
+   "agent": {
+    "bill": 92365000.0,
+    "bill_low": 50350000.0,
+    "bill_high": 158990000.0,
+    "median_bill": 41129000.0,
+    "dark": 5.2393,
+    "dark_low": 1.1664,
+    "dark_high": 12.114,
+    "clean_days": 0.72822,
+    "worst_5_percent": 91.675,
+    "worst_day": 257.35,
+    "cost": 30774000.0,
+    "co2": 114970.0,
+    "supplied": 0.99622,
+    "trips": 1.9024
+   },
+   "checked": {
+    "bill": 84605000.0,
+    "bill_low": 49266000.0,
+    "bill_high": 145180000.0,
+    "median_bill": 41091000.0,
+    "dark": 4.466,
+    "dark_low": 1.071,
+    "dark_high": 10.631,
+    "clean_days": 0.73868,
+    "worst_5_percent": 77.383,
+    "worst_day": 194.99,
+    "cost": 30754000.0,
+    "co2": 114870.0,
+    "supplied": 0.99678,
+    "trips": 1.6446
+   },
+   "stepped_in": 0.10801
+  },
+  {
+   "seed": 1,
+   "val_bill": 52.76,
+   "agent": {
+    "bill": 81921000.0,
+    "bill_low": 49825000.0,
+    "bill_high": 129910000.0,
+    "median_bill": 40402000.0,
+    "dark": 4.2047,
+    "dark_low": 1.0615,
+    "dark_high": 8.8039,
+    "clean_days": 0.79443,
+    "worst_5_percent": 73.721,
+    "worst_day": 200.11,
+    "cost": 30676000.0,
+    "co2": 114960.0,
+    "supplied": 0.99697,
+    "trips": 1.561
+   },
+   "checked": {
+    "bill": 80834000.0,
+    "bill_low": 49130000.0,
+    "bill_high": 130710000.0,
+    "median_bill": 40402000.0,
+    "dark": 4.096,
+    "dark_low": 0.95964,
+    "dark_high": 9.5863,
+    "clean_days": 0.79443,
+    "worst_5_percent": 72.309,
+    "worst_day": 205.8,
+    "cost": 30679000.0,
+    "co2": 114930.0,
+    "supplied": 0.99705,
+    "trips": 1.4774
+   },
+   "stepped_in": 0.10453
+  },
+  {
+   "seed": 2,
+   "val_bill": 49.91,
+   "agent": {
+    "bill": 87533000.0,
+    "bill_low": 50114000.0,
+    "bill_high": 148930000.0,
+    "median_bill": 40036000.0,
+    "dark": 4.8769,
+    "dark_low": 1.2483,
+    "dark_high": 11.024,
+    "clean_days": 0.66899,
+    "worst_5_percent": 84.303,
+    "worst_day": 213.39,
+    "cost": 29387000.0,
+    "co2": 117220.0,
+    "supplied": 0.99648,
+    "trips": 1.7596
+   },
+   "checked": {
+    "bill": 83987000.0,
+    "bill_low": 50455000.0,
+    "bill_high": 137590000.0,
+    "median_bill": 40036000.0,
+    "dark": 4.5221,
+    "dark_low": 1.2736,
+    "dark_high": 10.281,
+    "clean_days": 0.66899,
+    "worst_5_percent": 76.645,
+    "worst_day": 193.22,
+    "cost": 29390000.0,
+    "co2": 117200.0,
+    "supplied": 0.99674,
+    "trips": 1.561
+   },
+   "stepped_in": 0.069686
+  },
+  {
+   "seed": 3,
+   "val_bill": 49.2,
+   "agent": {
+    "bill": 99265000.0,
+    "bill_low": 47880000.0,
+    "bill_high": 190160000.0,
+    "median_bill": 40128000.0,
+    "dark": 6.0509,
+    "dark_low": 1.0747,
+    "dark_high": 15.735,
+    "clean_days": 0.78049,
+    "worst_5_percent": 111.39,
+    "worst_day": 300.84,
+    "cost": 29671000.0,
+    "co2": 113570.0,
+    "supplied": 0.99564,
+    "trips": 2.1847
+   },
+   "checked": {
+    "bill": 103470000.0,
+    "bill_low": 47250000.0,
+    "bill_high": 212770000.0,
+    "median_bill": 40128000.0,
+    "dark": 6.4761,
+    "dark_low": 0.94525,
+    "dark_high": 16.857,
+    "clean_days": 0.78049,
+    "worst_5_percent": 122.2,
+    "worst_day": 318.7,
+    "cost": 29631000.0,
+    "co2": 113500.0,
+    "supplied": 0.99533,
+    "trips": 2.2857
+   },
+   "stepped_in": 0.12195
+  }
+ ],
+ "published_seed": 3,
+ "versus": {
+  "rule": {
+   "gap": -41164000.0,
+   "low": -80428000.0,
+   "high": 3763800.0,
+   "wins": 0.91289,
+   "less_dark": 0.39373,
+   "more_dark": 0.11498
+  },
+  "optimiser": {
+   "gap": 44335000.0,
+   "low": -2368100.0,
+   "high": 134250000.0,
+   "wins": 0.78397,
+   "less_dark": 0.15331,
+   "more_dark": 0.15679
+  }
+ },
+ "five_worst_share": 0.76148,
+ "orders_per_day": {
+  "links": 0.0034843,
+  "cuts": 0.034843
+ },
+ "parts": {
+  "link_seen": {
+   "days": 160,
+   "nothing": {
+    "bill": 384550000.0,
+    "dark": 33.521
+   },
+   "rule": {
+    "bill": 121770000.0,
+    "dark": 7.963
+   },
+   "optimiser": {
+    "bill": 51524000.0,
+    "dark": 1.1074
+   },
+   "agent": {
+    "bill": 51500000.0,
+    "dark": 1.26
+   },
+   "checked": {
+    "bill": 48687000.0,
+    "dark": 0.97852
+   }
+  },
+  "link_new": {
+   "days": 48,
+   "nothing": {
+    "bill": 402060000.0,
+    "dark": 35.31
+   },
+   "rule": {
+    "bill": 275570000.0,
+    "dark": 23.364
+   },
+   "optimiser": {
+    "bill": 101890000.0,
+    "dark": 6.0833
+   },
+   "agent": {
+    "bill": 207700000.0,
+    "dark": 16.891
+   },
+   "checked": {
+    "bill": 213210000.0,
+    "dark": 17.463
+   }
+  },
+  "no_link": {
+   "days": 79,
+   "nothing": {
+    "bill": 449970000.0,
+    "dark": 40.171
+   },
+   "rule": {
+    "bill": 111390000.0,
+    "dark": 7.0047
+   },
+   "optimiser": {
+    "bill": 48577000.0,
+    "dark": 0.87907
+   },
+   "agent": {
+    "bill": 130120000.0,
+    "dark": 9.1678
+   },
+   "checked": {
+    "bill": 147750000.0,
+    "dark": 10.934
+   }
+  },
+  "cold": {
+   "days": 104,
+   "nothing": {
+    "bill": 603320000.0,
+    "dark": 54.943
+   },
+   "rule": {
+    "bill": 214050000.0,
+    "dark": 16.572
+   },
+   "optimiser": {
+    "bill": 74773000.0,
+    "dark": 2.8601
+   },
+   "agent": {
+    "bill": 106380000.0,
+    "dark": 6.1754
+   },
+   "checked": {
+    "bill": 116950000.0,
+    "dark": 7.237
+   }
+  },
+  "wind": {
+   "days": 154,
+   "nothing": {
+    "bill": 415750000.0,
+    "dark": 36.729
+   },
+   "rule": {
+    "bill": 127320000.0,
+    "dark": 8.6047
+   },
+   "optimiser": {
+    "bill": 56112000.0,
+    "dark": 1.6147
+   },
+   "agent": {
+    "bill": 102940000.0,
+    "dark": 6.458
+   },
+   "checked": {
+    "bill": 107670000.0,
+    "dark": 6.9325
+   }
+  },
+  "heat": {
+   "days": 72,
+   "nothing": {
+    "bill": 297310000.0,
+    "dark": 25.563
+   },
+   "rule": {
+    "bill": 51063000.0,
+    "dark": 1.7246
+   },
+   "optimiser": {
+    "bill": 43226000.0,
+    "dark": 1.0587
+   },
+   "agent": {
+    "bill": 47064000.0,
+    "dark": 1.6047
+   },
+   "checked": {
+    "bill": 44327000.0,
+    "dark": 1.331
+   }
+  }
+ },
+ "years": {
+  "2022": {
+   "days": 196,
+   "nothing": {
+    "bill": 330840000.0,
+    "dark": 27.948
+   },
+   "rule": {
+    "bill": 79307000.0,
+    "dark": 3.4904
+   },
+   "optimiser": {
+    "bill": 48266000.0,
+    "dark": 0.5483
+   },
+   "agent": {
+    "bill": 54433000.0,
+    "dark": 1.3442
+   },
+   "checked": {
+    "bill": 51653000.0,
+    "dark": 1.0677
+   }
+  },
+  "2023": {
+   "days": 56,
+   "nothing": {
+    "bill": 545120000.0,
+    "dark": 49.604
+   },
+   "rule": {
+    "bill": 291520000.0,
+    "dark": 24.892
+   },
+   "optimiser": {
+    "bill": 86553000.0,
+    "dark": 4.5856
+   },
+   "agent": {
+    "bill": 270610000.0,
+    "dark": 23.078
+   },
+   "checked": {
+    "bill": 305410000.0,
+    "dark": 26.575
+   }
+  },
+  "2024": {
+   "days": 11,
+   "nothing": {
+    "bill": 619600000.0,
+    "dark": 57.21
+   },
+   "rule": {
+    "bill": 222060000.0,
+    "dark": 18.515
+   },
+   "optimiser": {
+    "bill": 90067000.0,
+    "dark": 5.2615
+   },
+   "agent": {
+    "bill": 67679000.0,
+    "dark": 3.4078
+   },
+   "checked": {
+    "bill": 67679000.0,
+    "dark": 3.4078
+   }
+  },
+  "2025": {
+   "days": 10,
+   "nothing": {
+    "bill": 533790000.0,
+    "dark": 50.051
+   },
+   "rule": {
+    "bill": 492270000.0,
+    "dark": 46.723
+   },
+   "optimiser": {
+    "bill": 52911000.0,
+    "dark": 2.7817
+   },
+   "agent": {
+    "bill": 45249000.0,
+    "dark": 2.2628
+   },
+   "checked": {
+    "bill": 45249000.0,
+    "dark": 2.2628
+   }
+  },
+  "2026": {
+   "days": 14,
+   "nothing": {
+    "bill": 632080000.0,
+    "dark": 60.449
+   },
+   "rule": {
+    "bill": 162550000.0,
+    "dark": 14.284
+   },
+   "optimiser": {
+    "bill": 81805000.0,
+    "dark": 6.3338
+   },
+   "agent": {
+    "bill": 104950000.0,
+    "dark": 8.6208
+   },
+   "checked": {
+    "bill": 90893000.0,
+    "dark": 7.219
+   }
+  }
+ },
+ "worst": [
+  {
+   "id": "2023-01-23",
+   "nothing": 237.92,
+   "rule": 88.974,
+   "optimiser": 29.776,
+   "agent": 275.45,
+   "checked": 318.7
+  },
+  {
+   "id": "2023-01-24",
+   "nothing": 113.73,
+   "rule": 69.622,
+   "optimiser": 22.992,
+   "agent": 300.84,
+   "checked": 314.99
+  },
+  {
+   "id": "2023-01-21",
+   "nothing": 0.0,
+   "rule": 263.6,
+   "optimiser": 0.0,
+   "agent": 192.66,
+   "checked": 268.84
+  },
+  {
+   "id": "2023-01-22",
+   "nothing": 60.622,
+   "rule": 24.905,
+   "optimiser": 5.5894,
+   "agent": 237.63,
+   "checked": 257.76
+  },
+  {
+   "id": "2023-01-25",
+   "nothing": 110.91,
+   "rule": 206.32,
+   "optimiser": 38.269,
+   "agent": 188.95,
+   "checked": 255.02
+  }
+ ]
+}

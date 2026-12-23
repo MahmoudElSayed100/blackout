@@ -1,0 +1,24 @@
+{
+ "iterations": 600,
+ "days": 1024,
+ "hidden": [
+  192,
+  192
+ ],
+ "lr": 0.0008,
+ "gamma": 0.985,
+ "lam": 0.95,
+ "clip": 0.2,
+ "epochs": 6,
+ "minibatch": 4096,
+ "entropy_move": 0.001,
+ "entropy_switch": 0.003,
+ "value": 0.5,
+ "grad_norm": 0.5,
+ "start_std": 0.35,
+ "no_switch_bias": 5.0,
+ "target_kl": 0.03,
+ "reward_scale": 4000000.0,
+ "reward_knee": 4.0,
+ "seed": 3
+}

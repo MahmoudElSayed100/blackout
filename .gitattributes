@@ -1,0 +1,3 @@
+*.bin binary
+web/test/fixtures/* linguist-generated
+web/src/kit/** linguist-vendored

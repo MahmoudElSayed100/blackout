@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Blackout: keep France's lights on, then watch an AI try</title>
+  <meta name="description" content="Run a simplified French power grid through a real hard day. Then an agent trained with reinforcement learning faces the same day.">
+  <meta name="theme-color" content="#07070d">
+  <meta property="og:title" content="Blackout: keep France's lights on">
+  <meta property="og:description" content="Run a simplified French power grid through a real hard day. Then an AI faces the same day.">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://elsayed.engineer/blackout/">
+  <meta property="og:image" content="https://elsayed.engineer/blackout/preview.png">
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%2307070d'/%3E%3Cpath d='M18 20L46 30L22 46' stroke='%23534ab7' stroke-width='2.5' fill='none'/%3E%3Ccircle cx='18' cy='20' r='6' fill='%238b7ff5'/%3E%3Ccircle cx='46' cy='30' r='6' fill='%238b7ff5'/%3E%3Ccircle cx='22' cy='46' r='6' fill='%238b7ff5'/%3E%3C/svg%3E">
+  <script>try{if(localStorage.getItem("elsayed-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}</script>
+</head>
+<body>
+  <header class="k-hero hero">
+    <div class="hero-text">
+      <p class="k-pre"><k-glitch>// AN AI ON THE POWER GRID</k-glitch></p>
+      <h1><k-title>Black<br><b>out</b></k-title></h1>
+      <div class="k-sub">
+        <k-typed lines="> keep France's lights on|> then watch an AI try|> electricity does not wait"></k-typed>
+        <p>Run a simplified French power grid through a real hard day, in about 90 seconds. Then a trained agent faces the same day.</p>
+      </div>
+      <div class="k-cta">
+        <a class="k-btn primary" href="#play" data-go="play">Take the controls ↓</a>
+        <a class="k-btn ghost" href="https://github.com/MahmoudElSayed100/blackout">Read the code</a>
+        <button class="k-btn ghost" id="term"><span class="k-mouse">press <kbd class="k-key">T</kbd></span> open terminal</button>
+      </div>
+    </div>
+    <div class="hero-map" aria-hidden="true"><canvas id="hero-map"></canvas><p id="hero-note"></p></div>
+  </header>
+
+  <main class="k-main wide">
+    <section class="k-stage" id="play">
+      <div class="k-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13 2 4 14h7l-1 8 9-12h-7z"/></svg></div>
+      <p class="k-tag"><k-decode>01 / YOUR SHIFT</k-decode></p>
+      <h2><k-decode>Keep the lights on</k-decode> <span class="dim"><k-decode>for one day</k-decode></span></h2>
+      <div id="game"></div>
+      <div id="after" hidden></div>
+    </section>
+
+    <section class="k-stage" id="results">
+      <div class="k-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg></div>
+      <p class="k-tag"><k-decode>02 / RESULTS</k-decode></p>
+      <h2><k-decode>Is the AI any good?</k-decode> <span class="dim"><k-decode>Measured on days it never saw</k-decode></span></h2>
+      <div id="numbers"></div>
+    </section>
+
+    <section class="k-stage" id="how">
+      <div class="k-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h5v5H5zM14 14h5v5h-5zM10 7.5h6.5v6.5"/></svg></div>
+      <p class="k-tag"><k-decode>03 / HOW IT WORKS</k-decode></p>
+      <h2><k-decode>Real days,</k-decode> <span class="dim"><k-decode>a simplified grid</k-decode></span></h2>
+      <div class="k-grid" id="how-cards"></div>
+    </section>
+
+    <section class="k-stage" id="why">
+      <div class="k-node"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8v5M12 16.5v.5M12 3l9.5 17h-19z"/></svg></div>
+      <p class="k-tag"><k-decode>04 / CONTEXT</k-decode></p>
+      <h2><k-decode>Why this matters</k-decode> <span class="dim"><k-decode>and what came before</k-decode></span></h2>
+      <div id="context"></div>
+    </section>
+  </main>
+  <script type="module" src="/src/main.ts"></script>
+</body>
+</html>
