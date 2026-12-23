@@ -7,12 +7,12 @@
  "methods": {
   "nothing": {
    "bill": 405480000.0,
-   "bill_low": 341490000.0,
-   "bill_high": 476270000.0,
+   "bill_low": 346200000.0,
+   "bill_high": 472090000.0,
    "median_bill": 310700000.0,
    "dark": 35.651,
-   "dark_low": 29.575,
-   "dark_high": 42.812,
+   "dark_low": 29.679,
+   "dark_high": 42.662,
    "clean_days": 0.094077,
    "worst_5_percent": 158.99,
    "worst_day": 311.36,
@@ -21,14 +21,30 @@
    "supplied": 0.97429,
    "trips": 1.8467
   },
+  "all_up": {
+   "bill": 161270000.0,
+   "bill_low": 106500000.0,
+   "bill_high": 251210000.0,
+   "median_bill": 76201000.0,
+   "dark": 8.4909,
+   "dark_low": 2.8917,
+   "dark_high": 17.267,
+   "clean_days": 0.81882,
+   "worst_5_percent": 125.5,
+   "worst_day": 293.07,
+   "cost": 57618000.0,
+   "co2": 234270.0,
+   "supplied": 0.99388,
+   "trips": 3.5192
+  },
   "rule": {
    "bill": 144640000.0,
-   "bill_low": 89118000.0,
-   "bill_high": 219980000.0,
+   "bill_low": 88939000.0,
+   "bill_high": 219070000.0,
    "median_bill": 46422000.0,
    "dark": 10.275,
-   "dark_low": 5.0519,
-   "dark_high": 17.968,
+   "dark_low": 5.0292,
+   "dark_high": 18.034,
    "clean_days": 0.56098,
    "worst_5_percent": 126.42,
    "worst_day": 263.6,
@@ -38,29 +54,45 @@
    "trips": 3.1533
   },
   "optimiser": {
-   "bill": 59137000.0,
-   "bill_low": 46899000.0,
-   "bill_high": 76434000.0,
-   "median_bill": 41518000.0,
-   "dark": 1.8767,
-   "dark_low": 0.8091,
-   "dark_high": 3.4085,
-   "clean_days": 0.79094,
-   "worst_5_percent": 28.812,
-   "worst_day": 105.12,
-   "cost": 30238000.0,
-   "co2": 126650.0,
-   "supplied": 0.99865,
-   "trips": 0.95122
+   "bill": 48272000.0,
+   "bill_low": 39961000.0,
+   "bill_high": 58553000.0,
+   "median_bill": 35687000.0,
+   "dark": 1.1955,
+   "dark_low": 0.43709,
+   "dark_high": 2.235,
+   "clean_days": 0.90244,
+   "worst_5_percent": 21.131,
+   "worst_day": 61.347,
+   "cost": 27401000.0,
+   "co2": 111450.0,
+   "supplied": 0.99914,
+   "trips": 0.81533
+  },
+  "optimiser_zone": {
+   "bill": 52365000.0,
+   "bill_low": 40336000.0,
+   "bill_high": 69298000.0,
+   "median_bill": 35788000.0,
+   "dark": 1.6034,
+   "dark_low": 0.50238,
+   "dark_high": 3.2374,
+   "clean_days": 0.89895,
+   "worst_5_percent": 28.793,
+   "worst_day": 82.388,
+   "cost": 27407000.0,
+   "co2": 111550.0,
+   "supplied": 0.99884,
+   "trips": 0.90592
   },
   "agent": {
    "bill": 99265000.0,
-   "bill_low": 47777000.0,
-   "bill_high": 187740000.0,
+   "bill_low": 47865000.0,
+   "bill_high": 190780000.0,
    "median_bill": 40128000.0,
    "dark": 6.0509,
-   "dark_low": 1.0583,
-   "dark_high": 15.894,
+   "dark_low": 1.0692,
+   "dark_high": 15.214,
    "clean_days": 0.78049,
    "worst_5_percent": 111.39,
    "worst_day": 300.84,
@@ -71,12 +103,12 @@
   },
   "checked": {
    "bill": 103470000.0,
-   "bill_low": 47162000.0,
-   "bill_high": 212570000.0,
+   "bill_low": 46948000.0,
+   "bill_high": 211700000.0,
    "median_bill": 40128000.0,
    "dark": 6.4761,
-   "dark_low": 0.94575,
-   "dark_high": 17.962,
+   "dark_low": 0.96446,
+   "dark_high": 17.189,
    "clean_days": 0.78049,
    "worst_5_percent": 122.2,
    "worst_day": 318.7,
@@ -92,12 +124,12 @@
    "val_bill": 50.02,
    "agent": {
     "bill": 92365000.0,
-    "bill_low": 50350000.0,
-    "bill_high": 158990000.0,
+    "bill_low": 51198000.0,
+    "bill_high": 162940000.0,
     "median_bill": 41129000.0,
     "dark": 5.2393,
-    "dark_low": 1.1664,
-    "dark_high": 12.114,
+    "dark_low": 1.189,
+    "dark_high": 12.813,
     "clean_days": 0.72822,
     "worst_5_percent": 91.675,
     "worst_day": 257.35,
@@ -108,12 +140,12 @@
    },
    "checked": {
     "bill": 84605000.0,
-    "bill_low": 49266000.0,
-    "bill_high": 145180000.0,
+    "bill_low": 49230000.0,
+    "bill_high": 148130000.0,
     "median_bill": 41091000.0,
     "dark": 4.466,
-    "dark_low": 1.071,
-    "dark_high": 10.631,
+    "dark_low": 1.0216,
+    "dark_high": 10.716,
     "clean_days": 0.73868,
     "worst_5_percent": 77.383,
     "worst_day": 194.99,
@@ -129,12 +161,12 @@
    "val_bill": 52.76,
    "agent": {
     "bill": 81921000.0,
-    "bill_low": 49825000.0,
-    "bill_high": 129910000.0,
+    "bill_low": 50466000.0,
+    "bill_high": 129260000.0,
     "median_bill": 40402000.0,
     "dark": 4.2047,
-    "dark_low": 1.0615,
-    "dark_high": 8.8039,
+    "dark_low": 1.1048,
+    "dark_high": 9.0093,
     "clean_days": 0.79443,
     "worst_5_percent": 73.721,
     "worst_day": 200.11,
@@ -145,12 +177,12 @@
    },
    "checked": {
     "bill": 80834000.0,
-    "bill_low": 49130000.0,
-    "bill_high": 130710000.0,
+    "bill_low": 48315000.0,
+    "bill_high": 131190000.0,
     "median_bill": 40402000.0,
     "dark": 4.096,
-    "dark_low": 0.95964,
-    "dark_high": 9.5863,
+    "dark_low": 1.033,
+    "dark_high": 9.3731,
     "clean_days": 0.79443,
     "worst_5_percent": 72.309,
     "worst_day": 205.8,
@@ -166,12 +198,12 @@
    "val_bill": 49.91,
    "agent": {
     "bill": 87533000.0,
-    "bill_low": 50114000.0,
-    "bill_high": 148930000.0,
+    "bill_low": 50407000.0,
+    "bill_high": 152000000.0,
     "median_bill": 40036000.0,
     "dark": 4.8769,
-    "dark_low": 1.2483,
-    "dark_high": 11.024,
+    "dark_low": 1.2486,
+    "dark_high": 10.766,
     "clean_days": 0.66899,
     "worst_5_percent": 84.303,
     "worst_day": 213.39,
@@ -182,12 +214,12 @@
    },
    "checked": {
     "bill": 83987000.0,
-    "bill_low": 50455000.0,
-    "bill_high": 137590000.0,
+    "bill_low": 50462000.0,
+    "bill_high": 141760000.0,
     "median_bill": 40036000.0,
     "dark": 4.5221,
-    "dark_low": 1.2736,
-    "dark_high": 10.281,
+    "dark_low": 1.2601,
+    "dark_high": 10.307,
     "clean_days": 0.66899,
     "worst_5_percent": 76.645,
     "worst_day": 193.22,
@@ -203,12 +235,12 @@
    "val_bill": 49.2,
    "agent": {
     "bill": 99265000.0,
-    "bill_low": 47880000.0,
-    "bill_high": 190160000.0,
+    "bill_low": 47594000.0,
+    "bill_high": 189060000.0,
     "median_bill": 40128000.0,
     "dark": 6.0509,
-    "dark_low": 1.0747,
-    "dark_high": 15.735,
+    "dark_low": 1.0436,
+    "dark_high": 14.97,
     "clean_days": 0.78049,
     "worst_5_percent": 111.39,
     "worst_day": 300.84,
@@ -219,12 +251,12 @@
    },
    "checked": {
     "bill": 103470000.0,
-    "bill_low": 47250000.0,
-    "bill_high": 212770000.0,
+    "bill_low": 47067000.0,
+    "bill_high": 213100000.0,
     "median_bill": 40128000.0,
     "dark": 6.4761,
-    "dark_low": 0.94525,
-    "dark_high": 16.857,
+    "dark_low": 0.93869,
+    "dark_high": 17.291,
     "clean_days": 0.78049,
     "worst_5_percent": 122.2,
     "worst_day": 318.7,
@@ -238,24 +270,53 @@
  ],
  "published_seed": 3,
  "versus": {
+  "all_up": {
+   "gap": -57797000.0,
+   "low": -85362000.0,
+   "high": -30675000.0,
+   "wins": 0.95819,
+   "less_dark": 0.14286,
+   "more_dark": 0.16028
+  },
   "rule": {
    "gap": -41164000.0,
-   "low": -80428000.0,
-   "high": 3763800.0,
+   "low": -79653000.0,
+   "high": 5856300.0,
    "wins": 0.91289,
    "less_dark": 0.39373,
    "more_dark": 0.11498
   },
   "optimiser": {
-   "gap": 44335000.0,
-   "low": -2368100.0,
-   "high": 134250000.0,
-   "wins": 0.78397,
-   "less_dark": 0.15331,
-   "more_dark": 0.15679
+   "gap": 55199000.0,
+   "low": 4861000.0,
+   "high": 151850000.0,
+   "wins": 0.076655,
+   "less_dark": 0.045296,
+   "more_dark": 0.18815
+  },
+  "optimiser_zone": {
+   "gap": 51107000.0,
+   "low": 3831400.0,
+   "high": 151100000.0,
+   "wins": 0.080139,
+   "less_dark": 0.045296,
+   "more_dark": 0.18467
   }
  },
  "five_worst_share": 0.76148,
+ "without_five_worst": {
+  "nothing": 392990000.0,
+  "all_up": 131150000.0,
+  "rule": 122960000.0,
+  "optimiser": 45382000.0,
+  "optimiser_zone": 45961000.0,
+  "agent": 57466000.0,
+  "checked": 53982000.0
+ },
+ "no_plan_found": {
+  "optimiser": 0,
+  "optimiser_zone": 0
+ },
  "orders_per_day": {
   "links": 0.0034843,
   "cuts": 0.034843
@@ -267,13 +328,21 @@
     "bill": 384550000.0,
     "dark": 33.521
    },
+   "all_up": {
+    "bill": 119520000.0,
+    "dark": 4.3148
+   },
    "rule": {
     "bill": 121770000.0,
     "dark": 7.963
    },
    "optimiser": {
-    "bill": 51524000.0,
-    "dark": 1.1074
+    "bill": 44717000.0,
+    "dark": 0.81481
+   },
+   "optimiser_zone": {
+    "bill": 44642000.0,
+    "dark": 0.80961
    },
    "agent": {
     "bill": 51500000.0,
@@ -290,13 +359,21 @@
     "bill": 402060000.0,
     "dark": 35.31
    },
+   "all_up": {
+    "bill": 308480000.0,
+    "dark": 23.189
+   },
    "rule": {
     "bill": 275570000.0,
     "dark": 23.364
    },
    "optimiser": {
-    "bill": 101890000.0,
-    "dark": 6.0833
+    "bill": 74308000.0,
+    "dark": 3.7415
+   },
+   "optimiser_zone": {
+    "bill": 84792000.0,
+    "dark": 4.7885
    },
    "agent": {
     "bill": 207700000.0,
@@ -313,13 +390,21 @@
     "bill": 449970000.0,
     "dark": 40.171
    },
+   "all_up": {
+    "bill": 156390000.0,
+    "dark": 8.0183
+   },
    "rule": {
     "bill": 111390000.0,
     "dark": 7.0047
    },
    "optimiser": {
-    "bill": 48577000.0,
-    "dark": 0.87907
+    "bill": 39653000.0,
+    "dark": 0.41965
+   },
+   "optimiser_zone": {
+    "bill": 48303000.0,
+    "dark": 1.2758
    },
    "agent": {
     "bill": 130120000.0,
@@ -336,13 +421,21 @@
     "bill": 603320000.0,
     "dark": 54.943
    },
+   "all_up": {
+    "bill": 201810000.0,
+    "dark": 12.293
+   },
    "rule": {
     "bill": 214050000.0,
     "dark": 16.572
    },
    "optimiser": {
-    "bill": 74773000.0,
-    "dark": 2.8601
+    "bill": 55645000.0,
+    "dark": 1.37
+   },
+   "optimiser_zone": {
+    "bill": 64387000.0,
+    "dark": 2.2376
    },
    "agent": {
     "bill": 106380000.0,
@@ -359,13 +452,21 @@
     "bill": 415750000.0,
     "dark": 36.729
    },
+   "all_up": {
+    "bill": 163460000.0,
+    "dark": 8.7259
+   },
    "rule": {
     "bill": 127320000.0,
     "dark": 8.6047
    },
    "optimiser": {
-    "bill": 56112000.0,
-    "dark": 1.6147
+    "bill": 47597000.0,
+    "dark": 1.1758
+   },
+   "optimiser_zone": {
+    "bill": 51372000.0,
+    "dark": 1.5514
    },
    "agent": {
     "bill": 102940000.0,
@@ -382,13 +483,21 @@
     "bill": 297310000.0,
     "dark": 25.563
    },
+   "all_up": {
+    "bill": 82714000.0,
+    "dark": 0.98115
+   },
    "rule": {
     "bill": 51063000.0,
     "dark": 1.7246
    },
    "optimiser": {
-    "bill": 43226000.0,
-    "dark": 1.0587
+    "bill": 39143000.0,
+    "dark": 1.0572
+   },
+   "optimiser_zone": {
+    "bill": 37152000.0,
+    "dark": 0.86332
    },
    "agent": {
     "bill": 47064000.0,
@@ -407,13 +516,21 @@
     "bill": 330840000.0,
     "dark": 27.948
    },
+   "all_up": {
+    "bill": 102170000.0,
+    "dark": 2.5452
+   },
    "rule": {
     "bill": 79307000.0,
     "dark": 3.4904
    },
    "optimiser": {
-    "bill": 48266000.0,
-    "dark": 0.5483
+    "bill": 40410000.0,
+    "dark": 0.19796
+   },
+   "optimiser_zone": {
+    "bill": 40426000.0,
+    "dark": 0.19948
    },
    "agent": {
     "bill": 54433000.0,
@@ -430,13 +547,21 @@
     "bill": 545120000.0,
     "dark": 49.604
    },
+   "all_up": {
+    "bill": 312400000.0,
+    "dark": 23.514
+   },
    "rule": {
     "bill": 291520000.0,
     "dark": 24.892
    },
    "optimiser": {
-    "bill": 86553000.0,
-    "dark": 4.5856
+    "bill": 58936000.0,
+    "dark": 2.1879
+   },
+   "optimiser_zone": {
+    "bill": 80482000.0,
+    "dark": 4.3303
    },
    "agent": {
     "bill": 270610000.0,
@@ -453,13 +578,21 @@
     "bill": 619600000.0,
     "dark": 57.21
    },
+   "all_up": {
+    "bill": 326010000.0,
+    "dark": 24.947
+   },
    "rule": {
     "bill": 222060000.0,
     "dark": 18.515
    },
    "optimiser": {
-    "bill": 90067000.0,
-    "dark": 5.2615
+    "bill": 68729000.0,
+    "dark": 3.4105
+   },
+   "optimiser_zone": {
+    "bill": 73185000.0,
+    "dark": 3.8537
    },
    "agent": {
     "bill": 67679000.0,
@@ -476,13 +609,21 @@
     "bill": 533790000.0,
     "dark": 50.051
    },
+   "all_up": {
+    "bill": 221750000.0,
+    "dark": 14.943
+   },
    "rule": {
     "bill": 492270000.0,
     "dark": 46.723
    },
    "optimiser": {
-    "bill": 52911000.0,
-    "dark": 2.7817
+    "bill": 69587000.0,
+    "dark": 4.8767
+   },
+   "optimiser_zone": {
+    "bill": 73021000.0,
+    "dark": 5.212
    },
    "agent": {
     "bill": 45249000.0,
@@ -499,13 +640,21 @@
     "bill": 632080000.0,
     "dark": 60.449
    },
+   "all_up": {
+    "bill": 211430000.0,
+    "dark": 14.101
+   },
    "rule": {
     "bill": 162550000.0,
     "dark": 14.284
    },
    "optimiser": {
-    "bill": 81805000.0,
-    "dark": 6.3338
+    "bill": 84382000.0,
+    "dark": 6.8218
+   },
+   "optimiser_zone": {
+    "bill": 75928000.0,
+    "dark": 6.0048
    },
    "agent": {
     "bill": 104950000.0,
@@ -521,40 +670,50 @@
   {
    "id": "2023-01-23",
    "nothing": 237.92,
+   "all_up": 122.99,
    "rule": 88.974,
-   "optimiser": 29.776,
+   "optimiser": 24.091,
+   "optimiser_zone": 82.388,
    "agent": 275.45,
    "checked": 318.7
   },
   {
    "id": "2023-01-24",
    "nothing": 113.73,
+   "all_up": 210.69,
    "rule": 69.622,
-   "optimiser": 22.992,
+   "optimiser": 13.018,
+   "optimiser_zone": 18.016,
    "agent": 300.84,
    "checked": 314.99
   },
   {
    "id": "2023-01-21",
    "nothing": 0.0,
+   "all_up": 124.89,
    "rule": 263.6,
    "optimiser": 0.0,
+   "optimiser_zone": 9.5294,
    "agent": 192.66,
    "checked": 268.84
   },
   {
    "id": "2023-01-22",
    "nothing": 60.622,
+   "all_up": 134.89,
    "rule": 24.905,
-   "optimiser": 5.5894,
+   "optimiser": 8.2683,
+   "optimiser_zone": 8.0766,
    "agent": 237.63,
    "checked": 257.76
   },
   {
    "id": "2023-01-25",
    "nothing": 110.91,
+   "all_up": 293.07,
    "rule": 206.32,
-   "optimiser": 38.269,
+   "optimiser": 31.477,
+   "optimiser_zone": 59.063,
    "agent": 188.95,
    "checked": 255.02
   }

@@ -17,7 +17,7 @@ Of 5,052 days, 4,906 are complete and plausible. **844 are hard**: the power nee
 | Split | Years | Days | Used for |
 |---|---|---|---|
 | Train | 2013 to 2020 | 475 | learning |
-| Validation | 2021 | 82 | choosing settings, the optimiser's margin, and which agent is published |
+| Validation | 2021 | 82 | choosing settings, the planner's margin, and which agent is published |
 | Test | 2022 to 2026 | 287 | the published results |
 
 The test years include the winter of 2022, when much of France's nuclear fleet was offline. They are harder than the training years.
@@ -26,7 +26,7 @@ The test years include the winter of 2022, when much of France's nuclear fleet w
 
 - **The network.** 23 links join neighbouring regions. Each stands for every line between them. Their resistance to flow grows with distance. Their limits are 20% above the 99.9th percentile of the flows that regional balances of 2013 to 2020 would have caused in this same small network. This is not RTE's topology.
 - **Run-of-river hydro.** The regional data has one hydro figure, so each region gets the national share of run-of-river.
-- **Capacities.** Rounded from the highest values in the data, and placed by hand. Storage holds 24 GWh and returns 80%.
+- **Capacities.** Rounded from the highest values in the data, and placed by hand. That includes the test years, so the size of the fleet is not blind to them. It is the same for every method. Storage holds 24 GWh and returns 80%.
 - **Speeds.** Gas needs about 4 hours from zero to full, imports 3.5 hours, hydro and storage about one. Real plants are often faster. The slower values make planning matter.
 - **Events.** Cold snaps, wind drops, link failures and heatwaves are drawn at random. Cold is announced 4 hours ahead, heat at 06:00, the other two never.
 - **Wind and solar forecasts.** The open data has none, so a slow random error is added to the real curve.
@@ -55,4 +55,15 @@ The settings came from three short trials (300 iterations planned, stopped early
 
 ## The optimiser
 
-A linear programme over the next 8 hours, solved again every half hour with HiGHS. It knows the network equations and the forecast **by region**; the agent and the player get the forecast by zone. It plans for 3 GW more than the forecast, a margin chosen on 2021. It can order planned cuts, but it does not consider switching links.
+A linear programme over the next 8 hours, solved again every half hour with HiGHS. It knows the network equations and the forecast **by region**; the agent and the player get the forecast by zone. It plans for 1 GW more than the forecast, a margin chosen on 2021. It can order planned cuts, but it does not consider switching links.
+
+**Which half hour is which.** An order given at half hour t acts on t. The latest measurement is from t - 1 and the forecast starts at t + 1, so the planner takes the present as the mean of the two. The first published version used the forecast for t + 1 as if it were t. On 2021 the average bill in € M was:
+
+| Margin (GW) | 0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 |
+|---|---|---|---|---|---|---|---|
+| Out of step | 89.2 | 78.5 | 66.4 | 62.2 | 60.3 | **59.1** | 62.3 |
+| In step | 52.0 | 56.2 | **50.7** | 51.1 | 54.5 | 60.0 | 66.0 |
+
+`scripts/tune_optimiser.py` prints these rows (`--first` for the upper one). The agent learned from the forecast as it is, and the rule looks at t + 1 to t + 3 on purpose, because its levers are slow. Neither was changed.
+
+"Planner with the AI's forecast" gets north and south only. It starts from the latest balance of each region, which the agent also sees, and spreads each zone's expected change over its regions by demand. If no solver finds a plan, the levers are held; the number of times is in `results.json` (`no_plan_found`, zero in the published run).

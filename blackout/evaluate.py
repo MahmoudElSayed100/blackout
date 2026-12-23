@@ -19,6 +19,7 @@ from .data import ROOT
 from .pack import pack
 
 SEED = 2022
+PUBLIC = ["nothing", "rule", "optimiser", "agent", "checked"]  # the methods whose result is stored with each day
 FIELDS = ["dark", "worst", "cost", "co2", "bill", "trips", "demand", "planned"]
 
 
@@ -29,23 +30,26 @@ def scenarios(split="test"):
 
 
 def _optimise(args):
-    from .optimiser import optimiser
+    from . import optimiser
 
-    split, part, parts = args
+    split, part, parts, name = args
     _, batch = scenarios(split)
     index = np.arange(len(batch))[part::parts]
-    out = sim.play(batch.pick(index), optimiser)
-    return index, {k: out[k] for k in FIELDS}
+    before = optimiser.FAILED["count"]
+    out = sim.play(batch.pick(index), getattr(optimiser, name))
+    return index, {k: out[k] for k in FIELDS}, optimiser.FAILED["count"] - before
 
 
-def run_optimiser(n, split="test", workers=4):
+def run_optimiser(n, split="test", workers=4, name="optimiser"):
+    """Returns the results per day and the number of half hours without a plan."""
     out = {k: np.zeros(n) for k in FIELDS}
-    parts = workers * 4
+    parts, failed = workers * 4, 0
     with ProcessPoolExecutor(workers) as pool:
-        for index, part in pool.map(_optimise, [(split, i, parts) for i in range(parts)]):
+        for index, part, bad in pool.map(_optimise, [(split, i, parts, name) for i in range(parts)]):
             for k in FIELDS:
                 out[k][index] = part[k]
-    return out
+            failed += bad
+    return out, failed
 
 
 def interval(values, weeks, rng, draws=2000):
@@ -103,7 +107,12 @@ def main():
 
     rng = np.random.default_rng(1)
     weeks = np.array([np.datetime64(d, "W").astype(int) for d in days.dates])
-    results = dict(nothing=sim.play(batch, baselines.do_nothing), rule=sim.play(batch, baselines.rule), optimiser=run_optimiser(len(batch)))
+    planner, failed_plans = run_optimiser(len(batch))
+    zone_planner, failed_zone = run_optimiser(len(batch), name="by_zone")
+    results = dict(
+        nothing=sim.play(batch, baselines.do_nothing), all_up=sim.play(batch, baselines.all_up), rule=sim.play(batch, baselines.rule),
+        optimiser=planner, optimiser_zone=zone_planner,
+    )  # fmt: skip
     seeds = []
     for path in sorted((ROOT / args.runs).glob("seed*/agent.json")):
         log = [json.loads(x) for x in (path.parent / "log.jsonl").read_text().splitlines()]
@@ -121,7 +130,7 @@ def main():
     new = has & g.UNSEEN[np.maximum(failed, 0)]
     kinds = {k: (batch.kind == i).any(1) for i, k in enumerate(scenario.KINDS) if i}
     versus = {}
-    for other in ["rule", "optimiser"]:
+    for other in ["all_up", "rule", "optimiser", "optimiser_zone"]:
         ours, theirs = results["checked"], results[other]
         gap = ours["bill"] - theirs["bill"]
         low, high = interval(gap, weeks, rng)
@@ -134,18 +143,20 @@ def main():
     year = np.array([d[:4] for d in days.dates])
     dark = results["checked"]["dark"]
     _, _, _, actions = sim.play(batch, A.Agent.load(ROOT / args.runs / f"seed{best['seed']}" / "agent.json"), keep_infos=True)
+    usual = np.setdiff1d(np.arange(len(batch)), worst)
     report = dict(
         test=dict(days=len(batch), first=str(days.dates[0]), last=str(days.dates[-1])),
         methods={m: summary(r, weeks, rng) for m, r in results.items()},
         seeds=[s | {k: summary(s[k], weeks, rng) for k in ["agent", "checked"]} for s in seeds],
         published_seed=best["seed"], versus=versus, five_worst_share=dark[worst].sum() / dark.sum(),
+        without_five_worst={m: r["bill"][usual].mean() for m, r in results.items()}, no_plan_found=dict(optimiser=failed_plans, optimiser_zone=failed_zone),
         orders_per_day=dict(links=sum((a[1] >= 0).sum() for a in actions) / len(batch), cuts=sum((a[2] >= 0).sum() for a in actions) / len(batch)),
         parts=dict(link_seen=part(has & ~new), link_new=part(new), no_link=part(~has), **{k: part(v) for k, v in kinds.items() if k != "link"}),
         years={y: part(year == y) for y in np.unique(year)},
         worst=[dict(id=str(days.dates[i]), **{m: results[m]["dark"][i] for m in results}) for i in worst],
     )  # fmt: skip
     for i, entry in enumerate(index):
-        entry["results"] = {m: tidy({k: r[k][i] for k in ["dark", "worst", "cost", "co2", "bill"]}) for m, r in results.items()}
+        entry["results"] = {m: tidy({k: r[k][i] for k in ["dark", "worst", "cost", "co2", "bill"]}) for m, r in results.items() if m in PUBLIC}
     (public / "days" / "index.json").write_text(json.dumps(index, separators=(",", ":")))
     text = json.dumps(tidy(report), indent=1)
     (ROOT / "results.json").write_text(text + "\n")
@@ -155,7 +166,7 @@ def main():
     (public / "agent.json").write_text(weights)
     for m, r in report["methods"].items():
         span = f"[{r['bill_low'] / 1e6:.1f}, {r['bill_high'] / 1e6:.1f}]"
-        print(f"{m:10} bill {r['bill'] / 1e6:6.1f} M {span}  dark {r['dark']:.3f} GWh  clean days {r['clean_days']:.0%}  worst 5% {r['worst_5_percent']:.1f}")
+        print(f"{m:14} bill {r['bill'] / 1e6:6.1f} M {span}  dark {r['dark']:.3f} GWh  clean days {r['clean_days']:.0%}  worst 5% {r['worst_5_percent']:.1f}")
     print("against", json.dumps(tidy(versus)))
 
 

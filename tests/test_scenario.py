@@ -1,9 +1,10 @@
 """Splits, events, and above all: nobody may see the future."""
 
 import numpy as np
+from helpers import perfect, truth
 
 from blackout import agent as A
-from blackout import baselines, scenario, sim
+from blackout import baselines, optimiser, scenario, sim
 from blackout import grid as g
 from blackout.data import ROOT
 from blackout.pack import BYTES, pack
@@ -42,23 +43,30 @@ def test_forecast_keeps_events_secret_until_known():
 
 
 def test_policies_cannot_react_to_the_future():
-    """Change everything after half hour 20: observations and orders up to 20 must not move."""
+    """Change everything from half hour 20 on, and what forecasts say from 20 on: orders up to 20 must not move.
+
+    The order given at t = 20 acts on half hour 20, which nobody has measured yet. So even that one must not move.
+    """
     b = make(40)
     late = b.pick(slice(None))
-    for k in ["demand", "nuclear", "wind", "solar", "river", "bio"]:
+    for k in ["demand", "nuclear", "wind", "solar", "river", "bio", "ahead", "ahead_net", "derate", "ahead_derate"]:
         a = getattr(b, k).copy()
-        a[:, 20:] *= 1.3
+        a[:, 21 if k.startswith("ahead") else 20 :] *= 1.3
         setattr(late, k, a)
     late.failed = b.failed.copy()
     late.failed[:, 21:] = True
     agent = A.Agent.load(ROOT / "models" / "agent.json")
-    for policy in [baselines.rule, agent, A.Guarded(agent)]:
-        s1, s2 = sim.start(b), sim.start(late)
+    few = slice(0, 4)  # the planner is slow
+    cases = [(p, b, late) for p in [baselines.do_nothing, baselines.all_up, baselines.rule, agent, A.Guarded(agent)]]
+    cases += [(p, b.pick(few), late.pick(few)) for p in [optimiser.optimiser, optimiser.by_zone]]
+    for policy, now, other in cases:
+        s1, s2 = sim.start(now), sim.start(other)
         for t in range(21):
-            a1, a2 = policy(s1, b), policy(s2, late)
-            np.testing.assert_allclose(a1[0], a2[0])
+            a1, a2 = policy(s1, now), policy(s2, other)
+            for x, y in zip(a1, a2):
+                np.testing.assert_allclose(-1 if x is None else x, -1 if y is None else y)
             if t < 20:
-                s1, s2 = sim.step(s1, b, *a1)[0], sim.step(s2, late, *a2)[0]
+                s1, s2 = sim.step(s1, now, *a1)[0], sim.step(s2, other, *a2)[0]
 
 
 def test_observation_size_and_range():
@@ -93,3 +101,40 @@ def test_events_only_change_what_they_should():
 def test_packed_days_have_the_expected_size():
     _, raw = pack(scenario.rounded(make(3)))
     assert all(len(r) == BYTES for r in raw)
+
+
+def test_forecast_slot_zero_is_the_next_half_hour():
+    """`ahead[:, t, h]` speaks of half hour t + 1 + h. Every reader of the forecast relies on this."""
+    b = make(200, calm=True)
+    need, guess = truth(b), -b.ahead_net
+    t = np.arange(8, 32)
+    miss = [np.abs(guess[:, t, 0].sum(-1) - need[:, t + shift].sum(-1)).mean() for shift in (0, 1, 2)]
+    assert miss[1] < miss[0] and miss[1] < miss[2]
+
+
+def test_planner_knows_which_half_hour_it_is_planning():
+    """With a perfect forecast, slot h of the outlook must be the need and the link limits of half hour t + h."""
+    b = perfect(make(30))
+    need = truth(b)
+    for by_zone in (False, True):
+        for i in range(len(b)):
+            for t in (0, 1, 13, 30, 46):
+                net, derate = optimiser.outlook(b, i, t, by_zone)
+                sure = np.arange(1, min(scenario.AHEAD, g.STEPS - t))
+                np.testing.assert_allclose(-net[sure].sum(1), need[i, t + sure].sum(1), atol=1e-9)
+                np.testing.assert_allclose(derate[sure], b.derate[i, t + sure])
+                # now: halfway between the last measurement and the next half hour
+                around = need[i, [max(t - 1, 0), min(t + 1, g.STEPS - 1)]].sum(1)
+                assert around.min() - 1e-9 <= -net[0].sum() <= around.max() + 1e-9
+
+
+def test_rule_covers_the_need_that_comes_next():
+    """With a perfect forecast and levers fast enough, the rule asks for at least the need of the next half hour."""
+    b = perfect(make(30, calm=True))
+    state = sim.start(b)
+    cap = g.LEVER_CAP.sum(1)
+    for t in range(g.STEPS - 1):
+        target = baselines.rule(state, b)[0]
+        room = (target[:, :4] < 1).any(1)
+        assert ((target @ cap)[room] >= truth(b)[room, t + 1].sum(1) - 1e-6).all()
+        state, _ = sim.step(state, b, *baselines.rule(state, b))

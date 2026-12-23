@@ -1,6 +1,7 @@
 """Baseline 3: a planner. Every half hour it solves a linear programme over the next 8 hours and applies the first step.
 
-It sees the same forecast as the agent and the player, by region. It knows the exact network equations, which the agent has to
+It sees the same forecast as the agent and the player, but by region (`by_zone` gives it no more than they get).
+It knows the exact network equations, which the agent has to
 discover. It does not search over switching links, because that would make the problem combinatorial; it can order planned cuts.
 """
 
@@ -13,7 +14,8 @@ from . import sim
 
 H = 16
 SAFE = 0.95  # plan to keep links under 95%
-MARGIN = 3.0  # GW kept in hand because forecasts are wrong; chosen on the validation year
+MARGIN = 1.0  # GW kept in hand because forecasts are wrong; chosen on the validation year
+FAILED = {"count": 0}  # half hours in which no solver found a plan and the levers were held
 N, L = g.N, g.L
 # columns of one half hour: 5 levers, giving, filling (GW, whole fleet), dark, reserve, export, spilled, angle (12 each), overload (23)
 W = 7 + 5 * N + L
@@ -42,11 +44,35 @@ def _bounds():
     return low, high
 
 
-def plan(state, batch, i):
+def _net(batch, i, t):
+    return batch.nuclear[i, t] + batch.wind[i, t] + batch.solar[i, t] + batch.river[i, t] + batch.bio[i, t] - batch.demand[i, t]
+
+
+def outlook(batch, i, t, by_zone=False):
+    """What day i looks like from half hour t on: net production by region (H, 12) and the factor on link limits (H,).
+
+    An order given at t acts on half hour t itself. The forecast starts one later, at t + 1, and the latest measurement is
+    from t - 1. So the present is taken halfway between the two, and the forecast fills the slots after it.
+    """
+    p = max(t - 1, 0)
+    last = _net(batch, i, p)
+    if by_zone:  # start from the latest measurement and spread the change of each zone over its regions by demand
+        share = batch.demand[i, p] / np.where(g.ZONE == 0, batch.demand[i, p] @ (g.ZONE == 0), batch.demand[i, p] @ (g.ZONE == 1))
+        now = np.array([last @ (g.ZONE == 0), last @ (g.ZONE == 1)])
+        later = last + (-batch.ahead[i, t] - now)[:, g.ZONE] * share
+    else:
+        later = batch.ahead_net[i, t]
+    net = np.concatenate([[(last + later[0]) / 2], later[: H - 1]])
+    derate = batch.ahead_derate[i, t]
+    return net, np.append((batch.derate[i, p] + derate[0]) / 2, derate[: H - 1])
+
+
+def plan(state, batch, i, by_zone=False):
     """Solve for day i of the batch. Returns the lever targets and the regions that should be cut."""
     t = state.t
     live = ~(state.open[i] | (np.maximum(state.lock[i] - 1, 0) > 0) | batch.failed[i, t])
-    net, limit = batch.ahead_net[i, t], sim.LIMIT * batch.ahead_derate[i, t][:, None] * SAFE  # (H, 12), (H, 23)
+    net, derate = outlook(batch, i, t, by_zone)
+    limit = sim.LIMIT * derate[:, None] * SAFE  # (H, 23)
     weight = batch.demand[i, max(t - 1, 0)]
     net = net - MARGIN * weight / weight.sum()
     low, high = _bounds()
@@ -98,23 +124,30 @@ def plan(state, batch, i):
         np.concatenate([limit, limit], 1).ravel(), (now + g.RAMP).ravel(), (g.RAMP - now).ravel(), [state.water[i]],
         np.full(H, state.stored[i]), np.full(H, g.STORE_GWH - state.stored[i]),
     ])  # fmt: skip
-    out = linprog(
-        price.ravel(), A_ub=a_ub, b_ub=b_ub, A_eq=sp.kron(eye, sp.csr_array(node), format="csr"), b_eq=-net.ravel(),
-        bounds=np.stack([low.ravel(), high.ravel()], 1), method="highs",
-    )  # fmt: skip
-    if out.x is None:
+    a_eq, bounds = sp.kron(eye, sp.csr_array(node), format="csr"), np.stack([low.ravel(), high.ravel()], 1)
+    for method in ["highs", "highs-ds", "highs-ipm"]:
+        out = linprog(price.ravel(), A_ub=a_ub, b_ub=b_ub, A_eq=a_eq, b_eq=-net.ravel(), bounds=bounds, method=method)
+        if out.x is not None:
+            break
+    else:
+        FAILED["count"] += 1
         return state.lever[i], np.zeros(N)
     x = out.x.reshape(H, W)[0]
     return np.append(x[:5], (x[5] - x[6]) / g.STORAGE.sum()), x[DARK]
 
 
-def optimiser(state, batch):
+def optimiser(state, batch, by_zone=False):
     b = len(batch)
     target, cut = np.empty((b, g.K)), np.full(b, -1)
     for i in range(b):
-        target[i], dark = plan(state, batch, i)
-        want = dark > 0.5 * g.CUT_SHARE * batch.demand[i, state.t]
+        target[i], dark = plan(state, batch, i, by_zone)
+        want = dark > 0.5 * g.CUT_SHARE * batch.demand[i, max(state.t - 1, 0)]
         change = np.flatnonzero(want != state.cut[i])
         if len(change):
             cut[i] = change[np.argmax(dark[change])]
     return target, None, cut
+
+
+def by_zone(state, batch):
+    """The same planner with only what the agent and the player get: the forecast for north and south, not for each region."""
+    return optimiser(state, batch, by_zone=True)

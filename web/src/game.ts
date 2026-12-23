@@ -1,9 +1,10 @@
 // The control room: you against one day.
-import { Chart, needOf, project, supplyOf } from "./chart";
+import { Chart, needOf, shortAt, supplyOf } from "./chart";
 import { still } from "./kit/kit.js";
 import { MapView, type Pick } from "./map";
 import { darkNow, totals, type Run } from "./run";
-import { AHEAD, G, K, L, N, STEPS, failedAt, start, step, type Action, type Day, type DayEvent } from "./sim";
+import { G, K, L, N, STEPS, failedAt, start, step, type Action, type Day, type DayEvent } from "./sim";
+import { neighbour } from "./spots";
 import { clock, euros, gw, homes, LEVERS, linkName, percent, regionName } from "./words";
 
 const BEAT = 1900; // ms per half hour: a day takes about 90 seconds
@@ -17,6 +18,7 @@ export const say: Record<DayEvent["kind"], (e: DayEvent) => string> = {
   link: (e) => `${linkName(e.link)} has failed. Back at ${clock(e.end)}.`,
 };
 
+const small = () => matchMedia("(max-width: 860px), (max-height: 520px)").matches;
 const html = (s: string) => { const t = document.createElement("template"); t.innerHTML = s.trim(); return t.content.firstElementChild as HTMLElement; };
 
 export class Game {
@@ -28,7 +30,7 @@ export class Game {
   private target: number[] = new Array(K).fill(0);
   private queue: Action[] = [];
   private timer = 0; private due = 0; private left = BEAT; private speed = 1;
-  private picked: Pick = null; private told = ""; private noticeUntil = 0;
+  private picked: Pick = null; private told = ""; private news: { at: number; text: string } | null = null; private noticeUntil = 0;
   playing = false;
   private $ = <T extends HTMLElement = HTMLElement>(q: string) => this.root.querySelector<T>(q)!;
 
@@ -41,7 +43,8 @@ export class Game {
         <div class="keys"><button class="r-icon pause" aria-label="Pause" disabled></button><button class="r-icon fast" aria-label="1× speed" disabled>1×</button></div>
       </div>
       <div class="body">
-        <div class="board"><canvas role="img"></canvas><div class="spots"></div><div class="banner" hidden></div><div class="sheet" hidden></div><div class="cover"></div></div>
+        <div class="board"><canvas role="img" aria-label="Map of France, all lights on."></canvas><div class="spots" role="group" aria-label="Regions and links. Arrow keys move, Enter selects."></div><div class="banner" hidden></div><div class="cover"></div></div>
+        <div class="sheet" hidden></div>
         <div class="desk">
           <p class="coach" role="status"></p>
           <div class="plot"><canvas role="img" aria-label="Power needed and your supply over the day, in gigawatts"></canvas>
@@ -84,11 +87,22 @@ export class Game {
       b.dataset.at = `${type}-${id}`;
       box.append(b);
     };
+    const spots = box.children as HTMLCollectionOf<HTMLButtonElement>;
+    box.addEventListener("focusin", (e) => { for (const b of spots) b.tabIndex = b === e.target ? 0 : -1; });
+    box.addEventListener("keydown", (e) => {
+      const way = { ArrowRight: [1, 0], ArrowLeft: [-1, 0], ArrowDown: [0, 1], ArrowUp: [0, -1] }[e.key], from = [...spots].indexOf(e.target as HTMLButtonElement);
+      if (!way || from < 0) return;
+      e.preventDefault();
+      const to = neighbour([...spots].map((_, j) => this.spot(j)), from, way);
+      if (to >= 0) spots[to].focus({ preventScroll: true });
+    });
     for (let i = 0; i < N; i++) add("region", i, `Region ${regionName(i)}`);
     for (let l = 0; l < L; l++) add("link", l, `Link ${linkName(l)}`);
-    const place = () => { [...box.children].forEach((b, j) => { const [x, y] = j < N ? this.map.hub(j) : this.map.middle(j - N); (b as HTMLElement).style.translate = `${x}px ${y}px`; }); };
+    const place = () => { [...box.children].forEach((b, j) => { const [x, y] = this.spot(j); (b as HTMLElement).style.translate = `${x}px ${y}px`; }); };
     new ResizeObserver(() => requestAnimationFrame(place)).observe(box);
   }
+
+  private spot = (j: number) => (j < N ? this.map.hub(j) : this.map.middle(j - N));
 
   prepare(title: string) {
     clearTimeout(this.timer);
@@ -98,21 +112,21 @@ export class Game {
     this.$(".time").textContent = "00:00"; this.$(".lit").textContent = "100%"; this.$(".bill").textContent = "€0 M";
     this.$(".banner").hidden = true; this.cover.hidden = false;
     this.root.classList.remove("on");
-    this.enable(false); this.map.show(null, null, true);
+    this.enable(false); this.map.show(null, null, true); this.$(".board canvas").setAttribute("aria-label", this.map.describe());
   }
   private enable(on: boolean) {
     this.root.querySelectorAll<HTMLInputElement | HTMLButtonElement>(".levers input, .keys button").forEach((x) => (x.disabled = !on));
-    this.root.querySelectorAll<HTMLButtonElement>(".spots button").forEach((x) => (x.tabIndex = on ? 0 : -1));
+    this.root.querySelectorAll<HTMLButtonElement>(".spots button").forEach((x, j) => (x.tabIndex = on && j === 0 ? 0 : -1));
   }
 
   begin(day: Day) {
     this.day = day; this.cover.hidden = true; this.root.classList.add("on");
     const first = start(day);
     this.run = { states: [first], infos: [], actions: [] };
-    this.target = day.start.slice(); this.queue = []; this.noticeUntil = 0;
+    this.target = day.start.slice(); this.queue = []; this.noticeUntil = 0; this.news = null;
     this.root.querySelectorAll<HTMLInputElement>(".levers input").forEach((x, k) => (x.value = String(Math.round(this.target[k] * 100))));
-    this.enable(true); this.announce(); this.paint();
-    this.playing = true; this.setPauseIcon(); this.schedule(BEAT * 1.6);
+    this.playing = true; this.root.classList.remove("paused"); this.setPauseIcon();
+    this.enable(true); this.announce(); this.paint(); this.schedule(BEAT * 1.6);
     this.root.focus({ preventScroll: true });
   }
 
@@ -155,7 +169,7 @@ export class Game {
   private announce() {
     const t = this.run.infos.length, fresh = this.day!.events.filter((e) => Math.max(e.known, 0) === t);
     const box = this.$(".banner");
-    if (fresh.length) { box.textContent = fresh.map((e) => say[e.kind](e)).join(" "); box.hidden = false; this.noticeUntil = t + 3; }
+    if (fresh.length) { const text = fresh.map((e) => say[e.kind](e)).join(" "); box.textContent = text; this.news = { at: t, text }; box.hidden = false; this.noticeUntil = t + 3; }
     else if (t >= this.noticeUntil) box.hidden = true;
   }
 
@@ -188,18 +202,20 @@ export class Game {
     let text = "", tone = "";
     const orders = this.queue.flatMap((q) => [q.toggle >= 0 ? linkName(q.toggle) : "", q.cut >= 0 ? regionName(q.cut) : ""]).filter(Boolean);
     const hot = i ? [...i.load].map((x, l) => ({ x: Math.abs(x), l })).filter((q) => q.x > 1 && i.live[q.l]).sort((a, b) => s.hot[b.l] - s.hot[a.l] || b.x - a.x)[0] : undefined;
-    const have = supplyOf(s.lever), need = i ? needOf(i) : 0, dark = i ? darkNow(i) : 0, n = Math.min(AHEAD, STEPS - t);
-    const plan = project(s, this.target, n), ahead = (h: number) => this.day!.ahead[(t * AHEAD + h) * 2] + this.day!.ahead[(t * AHEAD + h) * 2 + 1];
-    const short = plan.findIndex((q, h) => ahead(h) > q + 1.5);
+    const have = supplyOf(s.lever), need = i ? needOf(i) : 0, dark = i ? darkNow(i) : 0, reserve = i ? i.reserve.reduce((a, b) => a + b, 0) : 0;
+    const short = shortAt(this.day, s, this.target, t);
     if (!this.playing && t < STEPS) text = "Paused. You can still give orders.";
     else if (i && i.waves.length > 1) { text = `Cascade: ${i.waves.flat().length} links tripped one after another.`; tone = "bad"; }
     else if (i && i.waves.length) { text = `${linkName(i.waves[0][0])} tripped. Its power now takes other roads.`; tone = "bad"; }
     else if (hot) { const wait = G.tripAfter + 1 - s.hot[hot.l]; text = `${linkName(hot.l)} at ${Math.round(hot.x * 100)}%. ${wait <= 1 ? "It trips in the next half hour." : "It trips if this lasts an hour."} Produce on the side the dots flow to, or switch it off.`; tone = "bad"; }
-    else if (dark > 0.05) { text = need > have + 0.5 ? `${homes(dark)} homes dark: ${gw(need - have)} short. Raise supply.` : `${homes(dark)} homes dark, cut off or switched off.`; tone = "bad"; }
+    else if (dark > 0.05) { text = need > have + 0.5 ? `${homes(dark)} homes dark: ${gw(need - have)} short, and the reserve covers ${gw(reserve)} of it. Raise supply.` : `${homes(dark)} homes dark, cut off or switched off.`; tone = "bad"; }
     else if (need > have + 0.3) { text = `The emergency reserve is covering ${gw(need - have)}. It is expensive and nearly all there is.`; tone = "warn"; }
-    else if (short >= 0) { text = `Need passes your supply at ${clock(t + short)}. Slow levers must start before.`; tone = "warn"; }
+    else if (t < 2) text = "Keep your supply just above the need. The dashed lines show what comes next.";
+    else if (short >= 0) { text = `Need passes your supply at ${clock(short)}. Slow levers must start before.`; tone = "warn"; }
     else if (i && have - need > 4) text = `${gw(have - need)} more than needed. The surplus is sold cheaply.`;
-    else text = t < 2 ? "Keep your supply just above the need. The dashed lines show what comes next." : "Balanced.";
+    else text = "Balanced.";
+    // On a phone the banner would cover the map, so an event takes this line for half an hour, or an hour if nothing is urgent.
+    if (this.news && this.playing && small() && t < this.news.at + (tone === "bad" ? 1 : 2)) { text = this.news.text; tone = "warn"; }
     if (orders.length) text += ` Ordered: ${orders.join(", ")}.`;
     box.className = `coach ${tone}`;
     if (text !== this.told) box.textContent = this.told = text;
@@ -220,7 +236,7 @@ export class Game {
       action = this.queue.some((q) => q.toggle === p.id) ? "Cancel the order" : s.open[p.id] ? "Switch on" : "Switch off";
     } else {
       const d = i ? i.demand[p.id] : this.day!.demand[p.id];
-      title = regionName(p.id); text = `Uses ${gw(d)}. A planned cut darkens ${homes(d * G.cutShare)} homes until you end it.`;
+      title = regionName(p.id); text = `Uses ${gw(d)}. A cut darkens ${homes(d * G.cutShare)} homes until you end it.`;
       action = this.queue.some((q) => q.cut === p.id) ? "Cancel the order" : s.cut[p.id] ? "End the cut" : "Cut 15% of homes";
     }
     box.innerHTML = `<div><b>${title}</b><span>${text}</span></div><button class="k-btn ${p.type === "region" && !s.cut[p.id] ? "danger" : "primary"}"${dead ? " disabled" : ""}>${action}</button><button class="r-icon" aria-label="Close">×</button>`;

@@ -1,4 +1,4 @@
-"""Three ways to run the grid without learning: touch nothing, follow a hand-written rule, optimise over a short forecast."""
+"""Simple ways to run the grid without learning: touch nothing, everything to the maximum, or a hand-written rule."""
 
 import numpy as np
 
@@ -10,6 +10,11 @@ GAS_N, GAS_S, IMP_N, IMP_S = g.LEVER_CAP[:4].sum(1)
 def do_nothing(state, batch):
     """Leave every lever where it stood at midnight."""
     return batch.start, None, None
+
+
+def all_up(state, batch):
+    """Every lever to the maximum, all day: what many players try first."""
+    return np.ones((len(batch), g.K)), None, None
 
 
 def rule(state, batch):

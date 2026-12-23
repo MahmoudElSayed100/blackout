@@ -22,6 +22,17 @@ export function project(state: State, target: ArrayLike<number>, steps: number):
   return out;
 }
 
+/** The forecast made at half hour t. It starts at t + 1: an order given now acts on t, which nobody has measured yet. */
+export function forecast(day: Day, t: number): { at: number; need: number }[] {
+  const n = Math.max(Math.min(AHEAD, STEPS - 1 - t), 0);
+  return Array.from({ length: n }, (_, h) => ({ at: t + 1 + h, need: day.ahead[(t * AHEAD + h) * 2] + day.ahead[(t * AHEAD + h) * 2 + 1] }));
+}
+/** The first half hour in which the forecast need passes the supply the levers are heading for, or -1. */
+export function shortAt(day: Day, state: State, target: ArrayLike<number>, t: number): number {
+  const plan = project(state, target, Math.min(AHEAD + 1, STEPS - t)); // plan[0] is half hour t
+  return forecast(day, t).find(({ at, need }) => need > plan[at - t] + 1.5)?.at ?? -1;
+}
+
 export interface Line { values: number[]; label: string; style: "need" | "mine" | "ai" }
 
 export class Chart {
@@ -54,9 +65,9 @@ export class Chart {
   live(day: Day, infos: Info[], states: State[], target: ArrayLike<number>) {
     this.again = () => this.live(day, infos, states, target);
     const t = infos.length, need = infos.map(needOf), have = infos.map((_, i) => supplyOf(states[i + 1].lever));
-    const n = Math.min(AHEAD, STEPS - t), next = Array.from({ length: n }, (_, h) => day.ahead[((t * AHEAD + h) * 2)] + day.ahead[(t * AHEAD + h) * 2 + 1]);
+    const n = Math.min(AHEAD + 1, STEPS - t), next = forecast(day, t);
     const plan = n ? project(states[t], target, n) : [];
-    const all = [...need, ...have, ...next, ...plan, 24], f = this.frame(Math.max(...all) * 1.08, Math.min(0, ...all)), { g } = this, { x, y, v } = f;
+    const all = [...need, ...have, ...next.map((q) => q.need), ...plan, 24], f = this.frame(Math.max(...all) * 1.08, Math.min(0, ...all)), { g } = this, { x, y, v } = f;
     const mid = (i: number) => x(i + 0.5);
     for (let i = 0; i < t; i++) if (need[i] > have[i] + 0.05) { g.fillStyle = v("--bad"); g.globalAlpha = 0.45; g.fillRect(x(i), y(need[i]), x(1) - x(0), y(have[i]) - y(need[i])); g.globalAlpha = 1; }
     if (t) {
@@ -67,7 +78,7 @@ export class Chart {
     if (n) {
       const a = t ? [[mid(t - 1), y(have[t - 1])] as [number, number]] : [], b = t ? [[mid(t - 1), y(need[t - 1])] as [number, number]] : [];
       g.setLineDash([5, 4]); g.strokeStyle = v("--violet"); g.lineWidth = 1.6; this.path([...a, ...plan.map((q, h) => [mid(t + h), y(q)] as [number, number])]); g.stroke();
-      g.setLineDash([1.5, 3.5]); g.strokeStyle = v("--text"); g.lineWidth = 2; this.path([...b, ...next.map((q, h) => [mid(t + h), y(q)] as [number, number])]); g.stroke(); g.setLineDash([]);
+      g.setLineDash([1.5, 3.5]); g.strokeStyle = v("--text"); g.lineWidth = 2; this.path([...b, ...next.map((q) => [mid(q.at), y(q.need)] as [number, number])]); g.stroke(); g.setLineDash([]);
     }
     this.now(f, t);
   }

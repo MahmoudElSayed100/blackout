@@ -5,7 +5,11 @@ import sys
 
 from blackout.data import ROOT
 
-NAMES = dict(nothing="Do nothing", rule="Hand-written rule", agent="AI alone", checked="**AI with safety check**", optimiser="Planner (optimiser)")
+NAMES = dict(
+    optimiser="Planner (optimiser)", optimiser_zone="Planner with the AI's forecast", agent="AI alone", checked="**AI with safety check**",
+    rule="Hand-written rule", all_up="All levers to the maximum", nothing="Do nothing",
+)  # fmt: skip
+X = 230  # where the bars begin
 START, END = "<!-- results:start -->", "<!-- results:end -->"
 report = json.loads((ROOT / "results.json").read_text())
 
@@ -31,11 +35,11 @@ def chart():
     parts = []
     for i, k in enumerate(keys):
         x, y = report["methods"][k], 62 + i * 44
-        w = lambda v: 430 * v / top  # noqa: E731
+        w = lambda v: (620 - X) * v / top  # noqa: E731
         colour = "#8b7ff5" if k in ("agent", "checked") else "#6a6a88"
         parts.append(
-            f'<text x="20" y="{y + 17}" fill="#e9e9f2">{NAMES[k].strip("*")}</text><rect x="190" y="{y}" width="{w(x["bill"]):.1f}" height="24" rx="3" fill="{colour}"/>'
-            f'<path d="M{190 + w(x["bill_low"]):.1f} {y + 12}H{190 + w(x["bill_high"]):.1f}" stroke="#e9e9f2" stroke-width="2"/>'
+            f'<text x="20" y="{y + 17}" fill="#e9e9f2">{NAMES[k].strip("*")}</text><rect x="{X}" y="{y}" width="{w(x["bill"]):.1f}" height="24" rx="3" fill="{colour}"/>'
+            f'<path d="M{X + w(x["bill_low"]):.1f} {y + 12}H{X + w(x["bill_high"]):.1f}" stroke="#e9e9f2" stroke-width="2"/>'
             f'<text x="700" y="{y + 17}" text-anchor="end" fill="#e9e9f2">€{x["bill"] / 1e6:.0f} M</text>'
         )
     height = 62 + 44 * len(keys) + 26
