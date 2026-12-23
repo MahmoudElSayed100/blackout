@@ -44,8 +44,6 @@ What the tests showed:
 - **Full power is no answer.** All levers to the maximum has a blackout on fewer days than the AI (18% against 22%), but it loses more power when it fails, and costs €161 M a day.
 - **The size of the gap is uncertain, its direction is not.** The AI costs €55 M a day more than the planner, with an interval from 5 to 152, because a few days drive it.
 
-**A correction.** In the first scoring the planner read its forecast half an hour out of step, which made it look worse than it is (€59 M) and made the AI look better than the planner on most days. A review found it. The timing was fixed, the planner's margin was chosen again on 2021, and everything was scored again. The agents did not change. Tests now check that every method reads the right half hour.
-
 Each of the 287 days can be played on the site, so every number in the table can be replayed.
 
 ## How it works

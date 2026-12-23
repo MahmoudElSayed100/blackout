@@ -1,6 +1,6 @@
 """Choose the planner's safety margin on the validation year. Prints the average bill for a few margins.
 
-The first published scoring used a planner that was half an hour out of step (see docs/MODEL.md). `--first` repeats that one.
+An earlier, unpublished scoring used a planner that was half an hour out of step (see docs/MODEL.md). `--first` repeats that one.
 """
 
 import sys

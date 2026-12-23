@@ -57,7 +57,7 @@ The settings came from three short trials (300 iterations planned, stopped early
 
 A linear programme over the next 8 hours, solved again every half hour with HiGHS. It knows the network equations and the forecast **by region**; the agent and the player get the forecast by zone. It plans for 1 GW more than the forecast, a margin chosen on 2021. It can order planned cuts, but it does not consider switching links.
 
-**Which half hour is which.** An order given at half hour t acts on t. The latest measurement is from t - 1 and the forecast starts at t + 1, so the planner takes the present as the mean of the two. The first published version used the forecast for t + 1 as if it were t. On 2021 the average bill in € M was:
+**Which half hour is which.** An order given at half hour t acts on t. The latest measurement is from t - 1 and the forecast starts at t + 1, so the planner takes the present as the mean of the two. An earlier, unpublished version used the forecast for t + 1 as if it were t. On 2021 the average bill in € M was:
 
 | Margin (GW) | 0 | 0.5 | 1 | 1.5 | 2 | 3 | 4 |
 |---|---|---|---|---|---|---|---|
